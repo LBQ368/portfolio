@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美妆视觉设计作品集</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf9f8;
+            --text: #1a1a1a;
+            --text-light: #6b6b6b;
+            --accent: #c4a882;
+            --accent-light: #e8d5c0;
+            --border: #e8e4df;
+            --dark-bg: #1c1c1c;
+            --dark-text: #f0ece8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Serif SC', sans-serif;
+            background: var(--bg); color: var(--text);
+            line-height: 1.6; -webkit-font-smoothing: antialiased;
+        }
+        html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+        /* 导航 */
+        .nav {
+            position: fixed; right: 36px; top: 50%; transform: translateY(-50%);
+            z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 22px;
+        }
+        .nav-item { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
+        .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: all 0.3s; }
+        .nav-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: transparent; transition: color 0.3s; font-weight: 500; }
+        .nav-item:hover .nav-dot, .nav-item.active .nav-dot { background: var(--accent); transform: scale(1.4); }
+        .nav-item:hover .nav-label, .nav-item.active .nav-label { color: var(--accent); }
+
+        /* 项目 */
+        .project { min-height: 100vh; display: flex; align-items: center; padding: 80px 80px; gap: 70px; scroll-snap-align: start; }
+        .project.alt { flex-direction: row-reverse; }
+        .project.dark { background: var(--dark-bg); color: var(--dark-text); }
+
+        .project-image { flex: 0 0 48%; max-width: 600px; position: relative; }
+        .project-image img { width: 100%; border-radius: 2px; box-shadow: 0 4px 30px rgba(0,0,0,0.06); transition: all 0.5s; }
+        .project-image img:hover { transform: scale(1.03); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+
+        .image-stack { flex: 0 0 48%; max-width: 600px; position: relative; }
+        .image-stack img { width: 65%; border-radius: 2px; box-shadow: 0 4px 30px rgba(0,0,0,0.08); transition: all 0.4s; }
+        .image-stack img:first-child { position: relative; z-index: 2; margin-left: auto; }
+        .image-stack img:last-child { position: absolute; left: 0; bottom: -30px; width: 55%; z-index: 1; opacity: 0.9; }
+        .image-stack:hover img:first-child { transform: translateY(-5px); }
+        .image-stack:hover img:last-child { transform: translateY(5px); opacity: 1; }
+
+        .triple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 0 0 50%; max-width: 650px; }
+        .triple-grid img:first-child { grid-column: 1/-1; width: 100%; border-radius: 2px; }
+        .triple-grid img:not(:first-child) { width: 100%; border-radius: 2px; }
+        .triple-grid img:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+        .triple-grid img, .image-stack img, .project-image img { transition: transform 0.5s ease, box-shadow 0.5s ease; }
+
+        .project-info { flex: 0 0 38%; max-width: 420px; }
+        .project-number { font-family: 'Inter'; font-size: 11px; letter-spacing: 4px; color: var(--accent); margin-bottom: 16px; font-weight: 500; }
+        .project-info h2 { font-family: 'Playfair Display', 'Noto Serif SC', serif; font-size: clamp(28px,4vw,38px); font-weight: 500; line-height: 1.25; margin-bottom: 12px; letter-spacing: 0.5px; }
+        .en-sub { font-family: 'Playfair Display', serif; font-size: 14px; font-style: italic; color: var(--text-light); margin-bottom: 20px; letter-spacing: 1px; }
+        .project.dark .en-sub { color: #9a9288; }
+        .desc { font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--text-light); margin-bottom: 24px; border-left: 1px solid var(--accent); padding-left: 16px; }
+        .project.dark .desc { color: #b0a89c; border-left-color: var(--accent-light); }
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tags span { font-size: 10px; letter-spacing: 1.5px; padding: 6px 18px; border: 1px solid var(--border); border-radius: 20px; color: var(--text-light); }
+        .project.dark .tags span { border-color: #3a3a3a; color: #b0a89c; }
+
+        .hero, .footer { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+        .hero h1 { font-family: 'Playfair Display', 'Noto Serif SC', serif; font-size: clamp(40px,7vw,64px); font-weight: 400; letter-spacing: 3px; }
+        .hero .subtitle { font-size: 12px; letter-spacing: 5px; color: var(--accent); margin: 8px 0; }
+        .hero .line { width: 40px; height: 1px; background: var(--accent); margin: 20px 0; }
+        .footer { background: var(--dark-bg); color: var(--dark-text); }
+        .footer h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px,3vw,36px); font-weight: 400; }
+        .footer p { font-size: 15px; font-weight: 300; color: #b0a89c; letter-spacing: 1px; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .project { flex-direction: column !important; padding: 60px 24px; gap: 32px; min-height: auto; }
+            .image-stack img:last-child { position: relative; bottom: auto; left: auto; width: 65%; margin-top: -20px; margin-left: 20px; }
+            .triple-grid { grid-template-columns: 1fr; }
+            .nav { right: 16px; gap: 16px; }
+            .nav-label { display: none; }
+            .nav-dot { width: 6px; height: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <a href="#hero" class="nav-item active"><span class="nav-label">Home</span><span class="nav-dot"></span></a>
+        <a href="#p1" class="nav-item"><span class="nav-label">01</span><span class="nav-dot"></span></a>
+        <a href="#p2" class="nav-item"><span class="nav-label">02</span><span class="nav-dot"></span></a>
+        <a href="#p3" class="nav-item"><span class="nav-label">03</span><span class="nav-dot"></span></a>
+        <a href="#p4" class="nav-item"><span class="nav-label">04</span><span class="nav-dot"></span></a>
+        <a href="#p5" class="nav-item"><span class="nav-label">05</span><span class="nav-dot"></span></a>
+        <a href="#p6" class="nav-item"><span class="nav-label">06</span><span class="nav-dot"></span></a>
+        <a href="#p7" class="nav-item"><span class="nav-label">07</span><span class="nav-dot"></span></a>
+        <a href="#p8" class="nav-item"><span class="nav-label">08</span><span class="nav-dot"></span></a>
+        <a href="#p9" class="nav-item"><span class="nav-label">09</span><span class="nav-dot"></span></a>
+        <a href="#footer" class="nav-item"><span class="nav-label">End</span><span class="nav-dot"></span></a>
+    </div>
+
+    <!-- 封面 -->
+    <section class="hero fade-in" id="hero">
+        <span class="subtitle">Visual Design Portfolio</span>
+        <h1>美妆视觉设计</h1>
+        <div class="line"></div>
+        <p style="font-size:14px;color:var(--text-light);letter-spacing:2px;">PREMIUM BEAUTY · MINIMAL LUXURY</p>
+    </section>
+
+    <!-- 01 EOEN 血清蛋白精华 -->
+    <section class="project fade-in" id="p1">
+        <div class="project-image"><img src="img_01.jpg" alt="EOEN血清蛋白精华"></div>
+        <div class="project-info">
+            <p class="project-number">01</p>
+            <h2>血清蛋白胶原<br>水光逆龄冻干精华</h2>
+            <p class="en-sub">EOEN · Revitalizing Freeze-Dried Essence</p>
+            <p class="desc">极简轻奢居家护肤新境，专为菁英女性打造。纯净白与香槟金属质感融合，呈现专业、克制的高级感。</p>
+            <div class="tags"><span>精华液</span><span>逆龄抗衰</span><span>品牌视觉</span></div>
+        </div>
+    </section>
+
+    <!-- 02 三萱伊沐 臻萃焕活套盒 -->
+    <section class="project alt dark fade-in" id="p2">
+        <div class="triple-grid">
+            <img src="img_09.jpg" alt="套盒全貌">
+            <img src="img_16.jpg" alt="洁面奶">
+            <img src="img_21.jpg" alt="套盒展示">
+        </div>
+        <div class="project-info">
+            <p class="project-number">02</p>
+            <h2>臻萃焕活套盒</h2>
+            <p class="en-sub">三萱伊沐 · Elevate Revitalizing Set</p>
+            <p class="desc">极简自我，从'芯'唤活。套盒包含洁面、精华水、乳液、面霜，金属质感包装诠释科学护肤的严谨美学。</p>
+            <div class="tags"><span>护肤套盒</span><span>包装设计</span><span>奢华质感</span></div>
+        </div>
+    </section>
+
+    <!-- 03 初沐光序 沐浴油 -->
+    <section class="project fade-in" id="p3">
+        <div class="image-stack">
+            <img src="img_04.jpg" alt="沐浴油">
+            <img src="img_11.jpg" alt="沐浴油细节">
+        </div>
+        <div class="project-info">
+            <p class="project-number">03</p>
+            <h2>秘境植萃<br>柔沙沐浴油</h2>
+            <p class="en-sub">初沐光序 · Secret Realm Herbal</p>
+            <p class="desc">温润大地色与自然植萃灵感，柔和倒影设计呈现沐浴时刻的宁静与治愈。</p>
+            <div class="tags"><span>沐浴油</span><span>自然美学</span><span>品牌包装</span></div>
+        </div>
+    </section>
+
+    <!-- 04 EOEN 律动修护 -->
+    <section class="project alt dark fade-in" id="p4">
+        <div class="image-stack">
+            <img src="img_07.jpg" alt="律动修护">
+            <img src="img_06.png" alt="纸盒工艺">
+        </div>
+        <div class="project-info">
+            <p class="project-number">04</p>
+            <h2>自然精粹<br>律动修护系列</h2>
+            <p class="en-sub">EOEN · Day & Night Ritual</p>
+            <p class="desc">晨间保湿与夜间舒缓双重护理。金属绿质感纸张与立体激凸工艺，细节处见高端。</p>
+            <div class="tags"><span>日夜护理</span><span>包装工艺</span><span>极简设计</span></div>
+        </div>
+    </section>
+
+    <!-- 05 初橙控油系列 -->
+    <section class="project fade-in" id="p5">
+        <div class="triple-grid">
+            <img src="img_06.jpg" alt="控油洗发水">
+            <img src="img_18.jpg" alt="控油系列">
+            <img src="img_20.jpg" alt="定妆喷雾">
+        </div>
+        <div class="project-info">
+            <p class="project-number">05</p>
+            <h2>控油蓬松<br>舒缓吸油系列</h2>
+            <p class="en-sub">初橙ChuCheng · Oil Control Essentials</p>
+            <p class="desc">轻奢生活方式的自然表达。清爽字体与柔和色调，传递温和植萃的纯净感。</p>
+            <div class="tags"><span>洗发水</span><span>定妆喷雾</span><span>轻奢设计</span></div>
+        </div>
+    </section>
+
+    <!-- 06 三萱伊沐 卸妆油系列 -->
+    <section class="project alt dark fade-in" id="p6">
+        <div class="triple-grid">
+            <img src="img_08.png" alt="卸妆油1">
+            <img src="img_09.png" alt="卸妆油2">
+            <img src="img_18.png" alt="卸妆油3">
+        </div>
+        <div class="project-info">
+            <p class="project-number">06</p>
+            <h2>精粹深层<br>卸妆油系列</h2>
+            <p class="en-sub">三萱伊沐 · Deep Sea Makeup Remover</p>
+            <p class="desc">深海精粹概念，包装以深邃色调搭配金色文字，传递清洁力与温和养肤并存的产品特性。</p>
+            <div class="tags"><span>卸妆油</span><span>深海精粹</span><span>品牌包装</span></div>
+        </div>
+    </section>
+
+    <!-- 07 Dr.Hztone+ 护发精油 -->
+    <section class="project fade-in" id="p7">
+        <div class="project-image"><img src="img_05.png" alt="护发精油"></div>
+        <div class="project-info">
+            <p class="project-number">07</p>
+            <h2>沁润香氛<br>护发精油</h2>
+            <p class="en-sub">Dr.Hztone+ · 雪域山茶</p>
+            <p class="desc">以雪域山茶为灵感，瓶身设计简约通透，低饱和色彩与金色细节传递优雅气质。</p>
+            <div class="tags"><span>护发精油</span><span>香氛护理</span><span>山茶花</span></div>
+        </div>
+    </section>
+
+    <!-- 08 CubistAI -->
+    <section class="project alt dark fade-in" id="p8">
+        <div class="project-image"><img src="img_04.png" alt="CubistAI"></div>
+        <div class="project-info">
+            <p class="project-number">08</p>
+            <h2>CubistAI 立方绘</h2>
+            <p class="en-sub">AI-Powered Beauty Tool</p>
+            <p class="desc">专为美妆行业打造的AIGC平台，支持多种风格产品渲染，科技与美学的无缝结合。</p>
+            <div class="tags"><span>AIGC工具</span><span>UI设计</span><span>电商视觉</span></div>
+        </div>
+    </section>
+
+    <!-- 09 精选合集 -->
+    <section class="project fade-in" id="p9">
+        <div class="triple-grid">
+            <img src="img_12.jpg" alt="眼霜">
+            <img src="img_17.jpg" alt="粉底">
+            <img src="img_20.png" alt="饮品">
+        </div>
+        <div class="project-info">
+            <p class="project-number">09</p>
+            <h2>精选作品合集</h2>
+            <p class="en-sub">LTSE随色 · 多品类视觉</p>
+            <p class="desc">涵盖眼霜、粉底、饮品等多品类设计，统一极简美学贯穿始终，适配不同品牌调性。</p>
+            <div class="tags"><span>多品类</span><span>品牌视觉</span><span>包装设计</span></div>
+        </div>
+    </section>
+
+    <!-- 尾页 -->
+    <section class="footer" id="footer">
+        <h2>Let's Work Together</h2>
+        <p>期待与您共创 · 以视觉传递美的力量</p>
+        <p style="margin-top:20px;">contact@example.com</p>
+    </section>
+
+    <script>
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-item');
+        document.querySelectorAll('.fade-in').forEach(el => {
+            new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); } });
+            }, { threshold: 0.2 }).observe(el);
+        });
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 300) current = s.getAttribute('id'); });
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) item.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
